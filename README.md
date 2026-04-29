@@ -1,15 +1,19 @@
-Welcome to your new dbt project!
+# Hevo dbt Exercise
 
-### Using the starter project
+This project demonstrates a dbt pipeline on Snowflake that transforms raw Hevo-ingested data into a clean `customers` model.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Models
+- **customers** — One row per customer with aggregated order and payment data
 
+## Sources
+- `RAW_CUSTOMERS` — customer name data
+- `RAW_ORDERS` — order history (joined via `USER_ID`)
+- `RAW_PAYMENTS` — payment amounts (joined via `ORDER_ID`)
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Tests
+- `unique` and `not_null` on `customer_id`, `first_name`, `last_name`
+
+## Setup
+1. Configure `~/.dbt/profiles.yml` with Snowflake credentials
+2. Run `dbt run` to build models
+3. Run `dbt test` to validate
