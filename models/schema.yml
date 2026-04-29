@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw_public
+    database: HEVO_DB
+    schema: RAW_PUBLIC
+    tables:
+      - name: raw_customers
+      - name: raw_orders
+      - name: raw_payments
+
+models:
+  - name: customers
+    description: "One row per customer with order and payment aggregates"
+    columns:
+      - name: customer_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+      - name: first_name
+        tests:
+          - not_null
+      - name: last_name
+        tests:
+          - not_null
